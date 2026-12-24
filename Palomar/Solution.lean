@@ -252,9 +252,11 @@ private lemma mem_H10Box3_iff {L : ℝ} (hL : 0 < L) (U : H1Ambient L) :
     · rintro ⟨W, ⟨e, he, hb, rfl⟩, rfl⟩
       exact ⟨e, he, hb, isH1Jet_embH1 hL (he.of_le (by norm_num))⟩
   have hcl_eq := congrArg closure hset
-  exact (by rw [hcl_eq]; exact mem_closure_ext_h10Pre_iff hL U' :
-    U' ∈ closure ({ V : MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.H1Ambient L |
-      ∃ (e : R3 → ℝ), ContDiff ℝ 2 e ∧ VanishesBoxBdryR L e ∧ IsH1Jet L e V }) ↔ _)
+  have hmem : U ∈ H10Box3 L ↔
+      U' ∈ closure (Subtype.val '' (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.h10Pre L hL :
+        Set (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.H1Box3 L))) :=
+    Iff.of_eq (congrArg (U' ∈ ·) hcl_eq)
+  exact hmem.trans (mem_closure_ext_h10Pre_iff hL U')
 
 private lemma isWeakH1AnisoHarmonic_iff {L : ℝ} (hL : 0 < L) (A : AnisoMatR 3) (U : H1Ambient L) :
     IsWeakH1AnisoHarmonic L A U ↔
@@ -364,9 +366,10 @@ theorem dksu_curved_selfcross_cone_lens_calderon_3D_H1 :
       (hasEqualWeakH1AnisoDtN_of_challenge zero_lt_one hc_min hA₁ hA₂ hE₁ hE₂ hdtn)
   · obtain ⟨M, K, hM, hK, _, _, _, _, _, _, p, hp0, hp1, t₁, t₂, ht, hxy, hang⟩ :=
       MathlibExt.Analysis.Scattering.CTAGaussianBeamSelfCrossWitness3D.coneFactor_flow_hypotheses
+    have hcf : coneFactor = MathlibExt.Analysis.Scattering.CTAGaussianBeamSelfCrossWitness3D.coneFactor := rfl
     refine ⟨p, hp0, hp1, t₁, t₂, ht, ?_, ?_⟩
-    · rw [odeFlow2D_eq hM hK t₁ p, odeFlow2D_eq hM hK t₂ p]; exact hxy
-    · rw [odeFlow2D_eq hM hK t₁ p, odeFlow2D_eq hM hK t₂ p]; exact hang
+    · rw [hcf, odeFlow2D_eq hM hK t₁ p, odeFlow2D_eq hM hK t₂ p]; exact hxy
+    · rw [hcf, odeFlow2D_eq hM hK t₁ p, odeFlow2D_eq hM hK t₂ p]; exact hang
 
 theorem cta_hidden_wall_hyperbolic_calderon_3D_H1 {R L c_min C_max : ℝ} (hL : 0 < L)
     (hRL : 2 * R < L) (hc_min : 0 < c_min)
@@ -482,9 +485,11 @@ theorem linearized_cta_nonconformally_flat_axial_injective_3D_H1 :
     refine (hdata g k hg hk).congr_of_eventuallyEq ?_
     filter_upwards [Metric.ball_mem_nhds (0 : ℝ) hδ] with t ht
     rw [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs] at ht
-    have hEt : IsAnisoElliptic (1 / 4) (1 + 3 * (1 / 2) / 6) (fun x => ctaUnit μ x + t • H x) := fun x => by
+    have hEt : IsAnisoElliptic (1 / 4) (5 / 4) (fun x => ctaUnit μ x + t • H x) := fun x => by
       refine ⟨(hE₀ x).1.add ((MathlibExt.Analysis.Scattering.LinearizedCTATensor3D.isSymm_axialPert μ f h x).smul t), fun v => ?_⟩
       obtain ⟨hlo, hhi⟩ := (hE₀ x).2 v
+      have hlo' : (1 / 2) * ∑ i : Fin 3, v i ^ 2 ≤ dotProduct v ((ctaUnit μ x).mulVec v) := hlo
+      have hhi' : dotProduct v ((ctaUnit μ x).mulVec v) ≤ 1 * ∑ i : Fin 3, v i ^ 2 := hhi
       have hHv := MathlibExt.Analysis.Scattering.LinearizedCTATensor3D.abs_quad_le (hN x) v
       have hsum : 0 ≤ ∑ i : Fin 3, v i ^ 2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
       have hdot : dotProduct v ((ctaUnit μ x + t • H x).mulVec v) =
@@ -500,7 +505,7 @@ theorem linearized_cta_nonconformally_flat_axial_injective_3D_H1 :
           _ = (|t| * (3 * N)) * ∑ i : Fin 3, v i ^ 2 := by ring
           _ ≤ (1 / 4) * ∑ i : Fin 3, v i ^ 2 := mul_le_mul_of_nonneg_right htN hsum
       rw [hdot]
-      constructor <;> linarith [(abs_le.mp hterm).1, (abs_le.mp hterm).2]
+      constructor <;> linarith [hlo', hhi', (abs_le.mp hterm).1, (abs_le.mp hterm).2]
     have hAc : ∀ i j, Continuous fun x => (ctaUnit μ x + t • H x) i j := fun i j =>
       ((MathlibExt.Analysis.Scattering.DKSUAnisotropicCalderon3D.contDiff_ctaAnisoMatR (n := 0)
         (contDiff_zero.mpr hμc) (contDiff_zero.mpr continuous_const) i j).continuous).add (continuous_const.mul (hHc i j))
