@@ -1,0 +1,12 @@
+/-
+Copyright 2026 Skyler Niedzielski.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+-/
+module
+
+public import Palomar.Solution
+
+#print axioms CurvedCTASelfCrossHiddenWallCalderon3DChallenge.dksu_curved_selfcross_cone_lens_calderon_3D_H1
+#print axioms CurvedCTASelfCrossHiddenWallCalderon3DChallenge.cta_hidden_wall_hyperbolic_calderon_3D_H1
+#print axioms CurvedCTASelfCrossHiddenWallCalderon3DChallenge.cta_hidden_wall_flat_calderon_3D_H1
+#print axioms CurvedCTASelfCrossHiddenWallCalderon3DChallenge.linearized_cta_nonconformally_flat_axial_injective_3D_H1

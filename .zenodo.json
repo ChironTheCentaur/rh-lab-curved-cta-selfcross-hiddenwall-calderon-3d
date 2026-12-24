@@ -1,0 +1,19 @@
+{
+  "title": "Curved CTA 3D Calderon \u2014 Self-Crossing Geodesics, Hyperbolic Hidden Side Wall & Non-Conformally-Flat Linearized Injectivity (Lean 4.36.0)",
+  "upload_type": "software",
+  "description": "Standalone Lean 4.36.0 + Mathlib formalization of curved 3D CTA Calderon uniqueness with self-crossing geodesics (cone-lens witness), unmeasured side wall over a hyperbolic transversal metric (K = -1), and linearized axial/conformal injectivity at a non-conformally-flat product background.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "anisotropic Calderon problem",
+    "Gaussian beams",
+    "hyperbolic metric",
+    "Kenig-Salo"
+  ]
+}

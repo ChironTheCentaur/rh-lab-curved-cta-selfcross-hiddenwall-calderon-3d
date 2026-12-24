@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Curved CTA 3D Calderon — Self-Crossing Geodesics, Hyperbolic Hidden Side Wall & Non-Conformally-Flat Linearized Injectivity
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization uniting four curved 3D conformally transversally anisotropic (CTA) inverse conductivity theorems on cubes Q_L: (1) curved 3D CTA anisotropic Calderon uniqueness for the smooth cone-lens metric coneFactor whose geodesic flow admits a genuine transversal self-crossing geodesic, together with a non-constant C^5 conductivity witness (extending DKSU 2009 / DKLS 2016 beyond simple transversal metrics); (2) Kenig-Salo (2013) curved CTA 3D Calderon uniqueness with an unmeasured side wall {x_1 = -L/2} over a genuinely curved hyperbolic transversal metric (Gaussian curvature K = -1 near the cube), with zero ray-transform hypothesis and nothing assumed on the hidden wall; (3) the flat-transversal unmeasured side-wall theorem; and (4) linearized anisotropic Calderon injectivity on conformal and axial perturbations f A_0 + h e_0 e_0^T at the curved product background boundedHypConfFactor (1/100), together with a proof that this background admits no local C^3 conformal chart into flat R^3.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  - math.DG
+  msc2020:
+  - 35R30
+  - 58J32
+  - 53C22
+sources:
+- title: Limiting Carleman weights and anisotropic inverse problems
+  authors:
+  - David Dos Santos Ferreira
+  - Carlos E. Kenig
+  - Mikko Salo
+  - Gunther Uhlmann
+  type: paper
+  location: Inventiones mathematicae 178 (2009), 119-171; doi:10.1007/s00222-009-0196-4
+  relationship: extends
+  author_endorsement: n/a
+  note: Extends CTA anisotropic Calderon uniqueness to non-trapping transversal metrics with self-crossing geodesics via glued Gaussian beam quasimodes, demonstrated unconditionally on an explicit cone-lens metric with a transversal self-crossing geodesic.
+- title: The Calderon problem with partial data on manifolds and applications
+  authors:
+  - Carlos E. Kenig
+  - Mikko Salo
+  type: paper
+  location: Analysis & PDE 6 (2013), 2003-2048; doi:10.2140/apde.2013.6.2003
+  relationship: extends
+  author_endorsement: n/a
+  note: Formalizes Kenig-Salo Theorems 2.1-2.2 for an unmeasured side wall on Q_L and discharges the local ray-transform injectivity hypothesis unconditionally both for flat transversal metrics and for an explicit negatively curved hyperbolic transversal metric (K = -1 near the cube).
+- title: The Linearized Calderon Problem in Transversally Anisotropic Geometries
+  authors:
+  - Katsiaryna Krupchyk
+  - Gunther Uhlmann
+  type: paper
+  location: International Mathematics Research Notices (2018); doi:10.1093/imrn/rny234
+  relationship: adapts
+  author_endorsement: n/a
+  note: Proves linearized weak-DtN injectivity on conformal and axial directions at a concrete non-conformally-flat CTA product background (with a formal proof that no local C^3 conformal chart into R^3 exists).
+completeness:
+  scope: complete
+  note: All 4 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized glued Gaussian beams across transversal self-crossings, explicit cone-lens self-crossing witness, continuous-metric Carleman CGOs and hyperbolic local ray injectivity for hidden side-wall CTA Calderon, and linearized axial injectivity plus non-conformal-flatness proof.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
+fidelity:
+  divergences: None between Palomar.Challenge and Palomar.Solution. All theorems are stated in terms of Mathlib-only weak H^1(Q_L) DtN pairings, geodesic flows, and Gaussian curvature.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry and strictly standard axioms.
+alignment:
+  namespace: CurvedCTASelfCrossHiddenWallCalderon3DChallenge
+  statements:
+  - source: Curved 3D CTA Calderon uniqueness on an explicit cone-lens metric with a transversal self-crossing geodesic
+    lean: CurvedCTASelfCrossHiddenWallCalderon3DChallenge.dksu_curved_selfcross_cone_lens_calderon_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Combines dksu_curved_selfcross_witness_calderon_3D, coneFactor_flow_hypotheses, and dksu_curved_selfcross_witness_nonvacuous.
+  - source: Curved CTA 3D Calderon with an unmeasured side wall over a hyperbolic transversal metric (K = -1)
+    lean: CurvedCTASelfCrossHiddenWallCalderon3DChallenge.cta_hidden_wall_hyperbolic_calderon_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Combines gaussCurv2D_hypWallFactor and hiddenWall_conductivity_eq_hyperbolic.
+  - source: Flat-transversal 3D Calderon with an unmeasured side wall
+    lean: CurvedCTASelfCrossHiddenWallCalderon3DChallenge.cta_hidden_wall_flat_calderon_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to CTAHiddenWallConductivity3D.hiddenWall_conductivity_eq_flat.
+  - source: Linearized anisotropic Calderon axial/conformal injectivity at a non-conformally-flat product background
+    lean: CurvedCTASelfCrossHiddenWallCalderon3DChallenge.linearized_cta_nonconformally_flat_axial_injective_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Combines linearized_axial_injective_witness and boundedHypConfFactor_not_conformallyFlat.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []
