@@ -25,27 +25,41 @@ sources:
   - Gunther Uhlmann
   type: paper
   location: Inventiones mathematicae 178 (2009), 119-171; doi:10.1007/s00222-009-0196-4
-  relationship: extends
+  relationship: adapts
   author_endorsement: n/a
-  note: Extends CTA anisotropic Calderon uniqueness to non-trapping transversal metrics with self-crossing geodesics via glued Gaussian beam quasimodes, demonstrated unconditionally on an explicit cone-lens metric with a transversal self-crossing geodesic.
+  note: Adapts the DKSU CTA anisotropic Calderon framework to non-trapping transversal metrics with self-crossing geodesics via glued Gaussian beam quasimodes, demonstrated unconditionally on an explicit cone-lens metric with a transversal self-crossing geodesic.
+- title: The Calderon problem in transversally anisotropic geometries
+  authors:
+  - David Dos Santos Ferreira
+  - Yaroslav Kurylev
+  - Matti Lassas
+  - Mikko Salo
+  type: paper
+  location: Journal of the European Mathematical Society 18 (2016), no. 11, 2579-2626; doi:10.4171/JEMS/649
+  relationship: adapts
+  author_endorsement: n/a
+  note: Adapts the DKLS Gaussian-beam quasimode framework beyond simple transversal metrics to an explicit cone-lens metric coneFactor admitting a genuine transversal self-crossing geodesic, with an explicit non-constant C^5 conductivity witness.
 - title: The Calderon problem with partial data on manifolds and applications
   authors:
   - Carlos E. Kenig
   - Mikko Salo
   type: paper
   location: Analysis & PDE 6 (2013), 2003-2048; doi:10.2140/apde.2013.6.2003
-  relationship: extends
-  author_endorsement: n/a
-  note: Formalizes Kenig-Salo Theorems 2.1-2.2 for an unmeasured side wall on Q_L and discharges the local ray-transform injectivity hypothesis unconditionally both for flat transversal metrics and for an explicit negatively curved hyperbolic transversal metric (K = -1 near the cube).
-- title: The Linearized Calderon Problem in Transversally Anisotropic Geometries
-  authors:
-  - Katsiaryna Krupchyk
-  - Gunther Uhlmann
-  type: paper
-  location: International Mathematics Research Notices (2018); doi:10.1093/imrn/rny234
   relationship: adapts
   author_endorsement: n/a
-  note: Proves linearized weak-DtN injectivity on conformal and axial directions at a concrete non-conformally-flat CTA product background (with a formal proof that no local C^3 conformal chart into R^3 exists).
+  note: Adapts Kenig-Salo Theorems 2.1-2.2 for an unmeasured side wall {x_1 = -L/2} on Q_L and discharges the local ray-transform injectivity hypothesis unconditionally both for flat transversal metrics and for an explicit negatively curved hyperbolic transversal metric (Gaussian curvature K = -1 on |q_0| < 27L/4).
+- title: The Linearized Calderon Problem in Transversally Anisotropic Geometries
+  authors:
+  - David Dos Santos Ferreira
+  - Yaroslav Kurylev
+  - Matti Lassas
+  - Tony Liimatainen
+  - Mikko Salo
+  type: paper
+  location: International Mathematics Research Notices 2020, no. 22, 8729-8765; doi:10.1093/imrn/rny234
+  relationship: adapts
+  author_endorsement: n/a
+  note: Proves linearized weak-DtN injectivity on conformal and axial perturbations f A_0 + h e_0 e_0^T at the concrete non-conformally-flat CTA product background boundedHypConfFactor (1/100), together with a formal proof that no local C^3 conformal chart into R^3 exists.
 completeness:
   scope: complete
   note: All 4 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
